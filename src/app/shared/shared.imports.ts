@@ -1,24 +1,74 @@
+// Módulos para formularios y directivas de Angular que se importan en los componentes standalone de la aplicación.
+import { CommonModule, NgClass } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import { NgOptimizedImage } from '@angular/common';
+/* =========================
+   Router
+   ========================= */
+import { RouterModule } from '@angular/router';
+
+// Elementos de angular Material que se importan en los componentes standalone de la aplicación.
+
+import {MatButtonModule} from '@angular/material/button';
+import {MatDividerModule} from '@angular/material/divider';
+import {MatIconModule} from '@angular/material/icon';
+import {MatCardModule} from '@angular/material/card';
+import {MatRadioModule} from '@angular/material/radio';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+import {MatSelectModule} from '@angular/material/select';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatNativeDateModule} from '@angular/material/core';
+import {MatDialogModule} from '@angular/material/dialog';
+import {MatTableModule} from '@angular/material/table';
+import {MatPaginatorModule} from '@angular/material/paginator';
+
+/* =========================
+   ngx-mask (inputs de código)
+   ========================= */
+import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
+/* =========================
+    Gráficas
+   ========================= */
+// Modulo para las gráficas (ng2-charts ahora exporta directivas standalone)
+import { BaseChartDirective } from 'ng2-charts';
+
 
 /**
  * SHARED_IMPORTS
  * ---------------------------------------------------------
  * Colección de módulos/directivas reutilizables en
  * componentes standalone.
+ *
+ * Se importa así:
+ * imports: [...SHARED_IMPORTS, HeaderApp, FooterApp]
  */
 export const SHARED_IMPORTS = [
+  /* Angular */
+  CommonModule,
   FormsModule,
   ReactiveFormsModule,
-  RouterLink,
+  RouterModule,
+  NgOptimizedImage,
+  /* Angular Material */
   MatButtonModule,
   MatDividerModule,
   MatIconModule,
-  MatFormFieldModule,
+  MatCardModule,
   MatInputModule,
+  MatFormFieldModule,
+  MatRadioModule,
+  MatSelectModule,
+  MatCheckboxModule,
+  MatDatepickerModule,
+  MatNativeDateModule,
+  /* ngx-mask */
+  NgxMaskDirective,
+  NgxMaskPipe,
+  NgClass,
+  MatDialogModule,
+  MatTableModule,
+  MatPaginatorModule,
+  BaseChartDirective,
 ];
